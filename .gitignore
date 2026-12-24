@@ -12,3 +12,7 @@ __pycache__/
 .paper-runtime/
 .paper-runtime-test*/
 data/paper-runner*/
+
+# Local Playwright state
+test-results-*/
+
