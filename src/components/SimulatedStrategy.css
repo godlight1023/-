@@ -1,0 +1,111 @@
+.sim-strategy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sim-start-body { padding: 4px 22px 20px; }
+.sim-start-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.sim-start-facts > div, .sim-report-grid > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: #f5f8f2;
+  border: 1px solid #e5ecdf;
+  border-radius: 6px;
+}
+.sim-start-facts span, .sim-report-grid small { font-size: 11px; color: #64745d; }
+.sim-start-facts b { color: #587447; font-size: 17px; }
+.sim-start-facts small { font-size: 11px; color: #64745d; line-height: 1.7; }
+.sim-auto-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 22px;
+  border: 1px solid #cbdcdb;
+  border-radius: 8px;
+  background: #f1f7f6;
+  color: #365c56;
+  overflow-wrap: anywhere;
+}
+.sim-auto-status > div { min-width: 0; }
+.sim-auto-status h2 { margin: 0 0 8px; font-size: 16px; color: inherit; }
+.sim-auto-status p { margin: 5px 0; font-size: 12px; line-height: 1.8; }
+.sim-auto-status small { display: block; margin-top: 8px; font-size: 11px; }
+.sim-auto-status .sim-auto-limit { margin-top: 10px; font-size: 11px; }
+.sim-auto-icon { flex-shrink: 0; margin-top: 1px; }
+.sim-auto-status[data-phase="checking"] .sim-auto-icon { animation: sim-auto-spin 1.5s linear infinite; }
+.sim-auto-status[data-phase="done"] { color: #365d35; border-color: #ccdfc9; background: #edf5ea; }
+.sim-auto-status[data-phase="waiting"], .sim-auto-status[data-phase="paused"] { color: #785b28; border-color: #e4d8bd; background: #fbf7ec; }
+.sim-auto-status[data-phase="error"] { color: #923e32; border-color: #e8c3bc; background: #fff2ef; }
+@keyframes sim-auto-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .sim-auto-status[data-phase="checking"] .sim-auto-icon { animation: none; }
+}
+.sim-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 19px 22px;
+  background: #edf5ea;
+  border: 1px solid #d5e5d1;
+  border-radius: 8px;
+}
+.sim-status h2 { margin: 0 0 8px; color: #466640; }
+.sim-status p { font-size: 11px; line-height: 1.8; color: #64745d; margin: 0; }
+.sim-status .tag { flex-shrink: 0; }
+.sim-rule-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+.sim-rule-strip span { padding: 7px 9px; border: 1px solid #e3eadf; border-radius: 5px; background: #f6f9f4; color: #64745d; font-size: 10px; }
+.sim-strategy .metrics { margin: 0; }
+.sim-live-valuation { display: flex; flex-direction: column; gap: 10px; }
+.sim-valuation-head h2 { font-size: 15px; color: #466640; margin: 0 0 6px; }
+.sim-valuation-head p { font-size: 11px; line-height: 1.8; color: #64745d; margin: 0; }
+.sim-report-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 0 22px 14px; color: #64745d; font-size: 11px; line-height: 1.8; }
+.sim-report-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; padding: 0 22px 15px; }
+.sim-report-grid > div { min-width: 0; overflow-wrap: anywhere; }
+.sim-report-grid b { font-size: 16px; color: #607e4e; }
+.sim-decisions { padding: 0 22px; }
+.sim-decisions > div { display: grid; grid-template-columns: 190px 160px 1fr; gap: 12px; align-items: start; padding: 11px 0; border-top: 1px solid #edf1e9; font-size: 10px; }
+.sim-decisions b { color: #526e46; }
+.sim-decisions > div > span { color: #788a70; }
+.sim-decisions small { color: #64745d; line-height: 1.7; }
+.sim-history details { margin: 0 22px; border-top: 1px solid #e8eee4; padding: 12px 0; }
+.sim-history summary { cursor: pointer; color: #637e51; font-size: 11px; }
+.sim-history pre { white-space: pre-wrap; max-height: 280px; overflow: auto; font-size: 10px; color: #77896d; }
+.sim-strategy td small { display: block; color: #64745d; font-size: 9px; margin-top: 4px; }
+.sim-strategy .positive { color: #2b9564; }
+.sim-strategy .negative { color: #bd795a; }
+@media (max-width: 1100px) {
+  .sim-report-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .sim-start-facts { grid-template-columns: 1fr; }
+  .sim-report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sim-status { align-items: flex-start; flex-direction: column; }
+  .sim-decisions > div { grid-template-columns: 1fr 120px; }
+  .sim-decisions small { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) {
+  .sim-auto-status { padding: 16px; gap: 9px; }
+  .sim-report-grid { grid-template-columns: 1fr; }
+}
+
+.sim-runner-body { flex: 1; }
+.sim-runner-title { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; }
+.sim-runner-times { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.sim-auto-status[data-phase="offline"] { color: #68615c; border-color: #d9d3ce; background: #f5f3f1; }
+.sim-pause { margin-top: 10px; }
+.sim-pause:disabled { opacity: .55; cursor: not-allowed; }
+
+.sim-review-asof { margin: 0; padding: 0 22px 14px; color: #64745d; font-size: 11px; line-height: 1.8; }
+.sim-review-notes { padding: 0 22px 18px; color: #64745d; font-size: 12px; line-height: 1.8; overflow-wrap: anywhere; }
+.sim-review-notes h3 { margin: 12px 0 6px; font-size: 12px; color: #466640; }
+.sim-review-notes ul { margin: 6px 0 12px; padding-left: 20px; }
+.sim-review-notes p { margin: 8px 0 0; }
+.sim-review[data-historical="true"] { border-style: dashed; }

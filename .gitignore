@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.playwright/
+*.log
+*.local
+
+test-results/
+playwright-report/
+__pycache__/
+*.pyc
+
+.paper-runtime/
+.paper-runtime-test*/
+data/paper-runner*/

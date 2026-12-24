@@ -1,0 +1,30 @@
+{
+  "name": "a-share-sim-trader",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test tests/*.test.js src/domain/*.test.js tools/paper_runner.test.mjs",
+    "test:e2e": "playwright test",
+    "quotes": "python tools/quote_adapter.py",
+    "test:quotes": "python -m unittest discover -s tools -p test_quote_adapter.py",
+    "paper": "node tools/paper_service.mjs",
+    "paper:supervise": "powershell.exe -NoProfile -NonInteractive -File tools/start-paper-supervisor.ps1",
+    "paper:autostart": "powershell.exe -NoProfile -NonInteractive -File tools/install-paper-autostart.ps1",
+    "test:paper": "node --test tools/paper_runner.test.mjs tests/paperService.test.js tests/paperReview.test.js src/domain/paperServiceClient.test.js"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "6.3.1",
+    "lucide-react": "1.93.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "recharts": "3.11.3",
+    "vite": "8.4.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}
